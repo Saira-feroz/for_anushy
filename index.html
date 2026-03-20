@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak ANUSHY - Premium Shine</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Montserrat:wght@300&display=swap');
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+            background: radial-gradient(circle at center, #1b3a5d 0%, #0d1a29 50%, #040910 100%);
+        }
+
+        /* Moving Stars Field */
+        .sky {
+            position: fixed; width: 300%; height: 100%; top: 0; left: -100%; z-index: 1;
+            animation: moveRight 75s linear infinite;
+        }
+        @keyframes moveRight { 0% { transform: translateX(0); } 100% { transform: translateX(33.33%); } }
+
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            animation: twinkle var(--t) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.6); }
+            50% { opacity: 0.9; transform: scale(1.1); box-shadow: 0 0 5px #fff; }
+        }
+
+        /* Glowing Moon - Responsive Position Fixed */
+        .moon {
+            position: absolute; 
+            top: 5%; 
+            left: 5%; /* Mobile par thora side par rakha hai */
+            width: clamp(70px, 15vw, 130px); 
+            height: clamp(70px, 15vw, 130px);
+            background: transparent; border-radius: 50%;
+            box-shadow: -15px 15px 0 0 #ffffff; transform: rotate(-30deg);
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8));
+            z-index: 4;
+            animation: moonPulse 4s infinite alternate ease-in-out;
+        }
+        @keyframes moonPulse {
+            from { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.9)); }
+        }
+
+        /* Fanoos - Responsive Scaling */
+        .hanging-wrapper {
+            position: absolute; top: 0; width: 100%; z-index: 6;
+        }
+        .string {
+            width: 1px; height: clamp(80px, 15vh, 180px); 
+            background: rgba(255, 215, 0, 0.3);
+            position: absolute; transform-origin: top;
+            animation: sway 4s ease-in-out infinite alternate;
+        }
+        .fanous-left { left: 15%; } /* Side par move kiya taake text clear rahy */
+        .fanous-right { right: 15%; }
+
+        .hanging-fanous {
+            position: absolute; bottom: -45px; left: -15px;
+            width: 26px; height: 40px;
+            background: linear-gradient(135deg, #fff200, #ffcc00);
+            clip-path: polygon(50% 0%, 100% 20%, 100% 80%, 50% 100%, 0% 80%, 0% 20%);
+            box-shadow: 0 0 30px #ffd700;
+            animation: superGlow 1.2s infinite alternate ease-in-out;
+        }
+        @keyframes superGlow {
+            from { filter: brightness(1) drop-shadow(0 0 10px gold); transform: scale(1); }
+            to { filter: brightness(1.8) drop-shadow(0 0 30px gold); transform: scale(1.05); }
+        }
+
+        /* Mosque Silhouette - Responsive Height */
+        .mosque-overlay {
+            position: absolute; bottom: 0; width: 100%; 
+            height: clamp(150px, 25vh, 320px);
+            background-color: #000; z-index: 8;
+            clip-path: polygon(
+                0% 100%, 0% 85%, 5% 85%, 5% 60%, 10% 45%, 15% 60%, 15% 85%,
+                25% 85%, 25% 50%, 35% 20%, 45% 50%, 45% 85%,
+                50% 85%, 50% 30%, 55% 10%, 60% 0%, 65% 10%, 70% 30%, 70% 85%,
+                80% 85%, 80% 40%, 90% 85%, 100% 85%, 100% 100%
+            );
+        }
+
+        /* Center Content Area */
+        .center-content {
+            position: relative; z-index: 10; height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 10px;
+        }
+
+        .eid { 
+            font-family: 'Great Vibes', cursive; 
+            font-size: clamp(50px, 15vw, 90px); 
+            margin: 0; color: #fbbf24;
+            text-shadow: 0 0 25px rgba(251, 191, 36, 0.8);
+            animation: textGlow 2s infinite alternate;
+        }
+        .mubarak { 
+            font-family: 'Cinzel', serif; 
+            font-size: clamp(24px, 7vw, 50px); 
+            letter-spacing: clamp(2px, 1.5vw, 8px); 
+            color: #fbbf24;
+            border-top: 1px solid rgba(251, 191, 36, 0.5);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.5);
+            margin-top: -5px; padding: 5px 15px;
+        }
+
+        .name {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 10vw, 55px);
+            font-weight: 700;
+            letter-spacing: clamp(2px, 1.5vw, 8px);
+            color: #ffffff; margin-top: 20px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        .dua-container {
+            margin-top: 20px;
+            max-width: 95%;
+            opacity: 0; transform: translateY(20px);
+            animation: duaFadeUp 3s ease-out 1.5s forwards;
+        }
+
+        .wish { 
+            font-family: 'Great Vibes', cursive;
+            color: #ffd700; 
+            font-size: clamp(20px, 6vw, 38px); 
+            line-height: 1.3;
+        }
+
+        @keyframes duaFadeUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes textGlow {
+            from { text-shadow: 0 0 20px rgba(251, 191, 36, 0.6); }
+            to { text-shadow: 0 0 40px rgba(251, 191, 36, 1); }
+        }
+        @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="sky" id="star-field"></div>
+    <div class="moon"></div>
+
+    <div class="hanging-wrapper">
+        <div class="string fanous-left"><div class="hanging-fanous"></div></div>
+        <div class="string fanous-right"><div class="hanging-fanous"></div></div>
+    </div>
+
+    <div class="center-content">
+        <div class="eid">Eid</div>
+        <h1 class="mubarak">Mubarak</h1>
+        <div class="name">ANUSHY</div>
+        <div class="dua-container">
+            <p class="wish">May Allah bless your life with <br> happiness and fill your heart with peace.</p>
+        </div>
+    </div>
+
+    <div class="mosque-overlay"></div>
+
+    <script>
+        function createStars() {
+            const field = document.getElementById('star-field');
+            // Mobile par performance behtar karne ke liye stars thory kam
+            const count = window.innerWidth < 600 ? 400 : 1000; 
+            const fragment = document.createDocumentFragment();
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const x = Math.random() * 300;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2 + 0.3;
+                const duration = Math.random() * 4 + 2;
+                star.style.cssText = `left: ${x}%; top: ${y}%; width: ${size}px; height: ${size}px; --t: ${duration}s;`;
+                fragment.appendChild(star);
+            }
+            field.appendChild(fragment);
+        }
+        createStars();
+    </script>
+</body>
+</html>
